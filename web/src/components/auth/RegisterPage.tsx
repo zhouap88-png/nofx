@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Eye, EyeOff } from 'lucide-react'
+import { Eye, EyeOff, Zap } from 'lucide-react'
 import PasswordChecklist from 'react-password-checklist'
 import { toast } from 'sonner'
 import { useAuth } from '../../contexts/AuthContext'
@@ -55,7 +55,7 @@ export function RegisterPage() {
     }
 
     if (betaMode && !betaCode.trim()) {
-      setError('内测期间，注册需要提供内测码')
+      setError('Beta mode requires an access code')
       return
     }
 
@@ -83,7 +83,6 @@ export function RegisterPage() {
         setError(msg)
         toast.error(msg)
       }
-      // success path is handled in AuthContext (auto login + navigation)
     } catch (e) {
       console.error('Registration error:', e)
       const errorMsg = e instanceof Error ? e.message : 'Registration failed due to server error'
@@ -106,92 +105,94 @@ export function RegisterPage() {
   }
 
   return (
-    <DeepVoidBackground className="min-h-screen flex items-center justify-center py-12 font-mono" disableAnimation>
+    <DeepVoidBackground className="min-h-screen flex items-center justify-center py-12" disableAnimation>
       <div className="w-full max-w-lg relative z-10 px-6">
         <div className="flex justify-between items-center mb-8">
           <button
             onClick={() => (window.location.href = '/')}
-            className="flex items-center gap-2 text-zinc-500 hover:text-white transition-colors group px-3 py-1.5 rounded border border-transparent hover:border-zinc-700 bg-black/20 backdrop-blur-sm"
+            className="flex items-center gap-2 text-[#6B7DB3] hover:text-white transition-colors group px-3 py-1.5 rounded-xl border border-transparent hover:border-[rgba(114,137,218,0.2)] bg-[rgba(18,22,40,0.5)] backdrop-blur-sm"
           >
-            <div className="w-2 h-2 rounded-full bg-red-500 group-hover:animate-pulse"></div>
-            <span className="text-xs font-mono uppercase tracking-widest">&lt; ABORT_REGISTRATION</span>
+            <div className="w-2 h-2 rounded-full bg-[#F7685B] group-hover:animate-pulse"></div>
+            <span className="text-xs font-medium uppercase tracking-widest">&lt; Back</span>
           </button>
         </div>
 
         <div className="mb-8 text-center">
           <div className="flex justify-center mb-6">
             <div className="relative">
-              <div className="absolute -inset-2 bg-nofx-gold/20 rounded-full blur-xl animate-pulse"></div>
-              <img src="/icons/nofx.svg" alt="NoFx Logo" className="w-16 h-16 object-contain relative z-10 opacity-90" />
+              <div className="absolute -inset-2 bg-[#A855F7]/20 rounded-full blur-xl animate-pulse"></div>
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#A855F7] via-[#3B82F6] to-[#EC489A] flex items-center justify-center relative z-10">
+                <Zap className="w-9 h-9 text-white" />
+              </div>
             </div>
           </div>
           <h1 className="text-3xl font-bold tracking-tighter text-white uppercase mb-2">
-            <span className="text-nofx-gold">NEW_USER</span> ONBOARDING
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A855F7] to-[#EC489A]">Create</span> Account
           </h1>
-          <p className="text-zinc-500 text-xs tracking-[0.2em] uppercase">
-            Initializing Registration Sequence...
+          <p className="text-[#6B7DB3] text-xs tracking-wider uppercase">
+            Start your AI trading journey
           </p>
         </div>
 
-        <div className="bg-zinc-900/40 backdrop-blur-md border border-zinc-800 rounded-lg overflow-hidden shadow-2xl relative group">
-          <div className="absolute inset-0 bg-zinc-900/50 opacity-0 group-hover:opacity-100 transition duration-700 pointer-events-none"></div>
+        <div className="bg-[rgba(18,22,40,0.7)] backdrop-blur-xl border border-[rgba(114,137,218,0.2)] rounded-[28px] overflow-hidden shadow-2xl relative group">
+          <div className="absolute inset-0 bg-[rgba(18,22,40,0.3)] opacity-0 group-hover:opacity-100 transition duration-700 pointer-events-none"></div>
 
-          <div className="flex items-center justify-between px-4 py-2 bg-zinc-900/80 border-b border-zinc-800">
+          <div className="flex items-center justify-between px-4 py-2 bg-[rgba(10,12,26,0.6)] border-b border-[rgba(114,137,218,0.15)]">
             <div className="flex gap-1.5">
               <div
-                className="w-2.5 h-2.5 rounded-full bg-red-500/50 hover:bg-red-500 cursor-pointer transition-colors"
+                className="w-2.5 h-2.5 rounded-full bg-[#F7685B]/50 hover:bg-[#F7685B] cursor-pointer transition-colors"
                 onClick={() => (window.location.href = '/')}
-                title="Close / Return Home"
+                title="Close"
               ></div>
-              <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/50"></div>
-              <div className="w-2.5 h-2.5 rounded-full bg-green-500/50"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-[#F0B90B]/50"></div>
+              <div className="w-2.5 h-2.5 rounded-full bg-[#10B981]/50"></div>
             </div>
-            <div className="text-[10px] text-zinc-600 font-mono flex items-center gap-1">
-              <span className="text-emerald-500">➜</span> setup_account.sh
+            <div className="text-[10px] text-[#6B7DB3] flex items-center gap-1">
+              <span className="text-[#10B981]">$</span> register
             </div>
           </div>
 
           <div className="p-6 md:p-8 relative">
-            <div className="mb-6 font-mono text-xs space-y-1 text-zinc-500 border-b border-zinc-800/50 pb-4">
+            <div className="mb-6 text-xs space-y-1 text-[#6B7DB3] border-b border-[rgba(114,137,218,0.1)] pb-4">
               <div className="flex gap-2">
-                <span className="text-emerald-500">➜</span>
-                <span>System Check: <span className="text-emerald-500">READY</span></span>
+                <span className="text-[#10B981]">$</span>
+                <span>System Check: <span className="text-[#10B981]">READY</span></span>
               </div>
               <div className="flex gap-2">
-                <span className="text-emerald-500">➜</span>
-                <span>Mode: {betaMode ? 'CLOSED_BETA CA1' : 'PUBLIC'}</span>
+                <span className="text-[#10B981]">$</span>
+                <span>Mode: {betaMode ? 'CLOSED_BETA' : 'PUBLIC'}</span>
               </div>
             </div>
 
             <form onSubmit={handleRegister} className="space-y-5">
               <div>
-                <label className="block text-xs uppercase tracking-wider text-zinc-500 mb-1.5 ml-1 font-bold">{t('email', language)}</label>
+                <label className="block text-xs uppercase tracking-wider text-[#A0B3E0] mb-1.5 ml-1 font-medium">{t('email', language)}</label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-black/50 border border-zinc-700 rounded px-4 py-3 text-sm focus:border-nofx-gold focus:ring-1 focus:ring-nofx-gold/50 outline-none transition-all placeholder-zinc-800 text-white font-mono"
-                  placeholder="user@nofx.os"
+                  className="w-full bg-[rgba(10,12,26,0.6)] border border-[rgba(114,137,218,0.2)] rounded-xl px-4 py-3 text-sm focus:border-[#A855F7]/60 focus:ring-1 focus:ring-[#A855F7]/30 outline-none transition-all placeholder-[#4A5578] text-white"
+                  placeholder="you@example.com"
                   required
                 />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-zinc-500 mb-1.5 ml-1 font-bold">{t('password', language)}</label>
+                  <label className="block text-xs uppercase tracking-wider text-[#A0B3E0] mb-1.5 ml-1 font-medium">{t('password', language)}</label>
                   <div className="relative">
                     <input
                       type={showPassword ? 'text' : 'password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full bg-black/50 border border-zinc-700 rounded px-4 py-3 text-sm focus:border-nofx-gold focus:ring-1 focus:ring-nofx-gold/50 outline-none transition-all placeholder-zinc-800 text-white font-mono pr-10"
+                      className="w-full bg-[rgba(10,12,26,0.6)] border border-[rgba(114,137,218,0.2)] rounded-xl px-4 py-3 text-sm focus:border-[#A855F7]/60 focus:ring-1 focus:ring-[#A855F7]/30 outline-none transition-all placeholder-[#4A5578] text-white pr-10"
                       placeholder="••••••••"
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-600 hover:text-zinc-400 transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7DB3] hover:text-[#A0B3E0] transition-colors"
                     >
                       {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
@@ -199,20 +200,20 @@ export function RegisterPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-zinc-500 mb-1.5 ml-1 font-bold">{t('confirmPassword', language)}</label>
+                  <label className="block text-xs uppercase tracking-wider text-[#A0B3E0] mb-1.5 ml-1 font-medium">{t('confirmPassword', language)}</label>
                   <div className="relative">
                     <input
                       type={showConfirmPassword ? 'text' : 'password'}
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      className="w-full bg-black/50 border border-zinc-700 rounded px-4 py-3 text-sm focus:border-nofx-gold focus:ring-1 focus:ring-nofx-gold/50 outline-none transition-all placeholder-zinc-800 text-white font-mono pr-10"
+                      className="w-full bg-[rgba(10,12,26,0.6)] border border-[rgba(114,137,218,0.2)] rounded-xl px-4 py-3 text-sm focus:border-[#A855F7]/60 focus:ring-1 focus:ring-[#A855F7]/30 outline-none transition-all placeholder-[#4A5578] text-white pr-10"
                       placeholder="••••••••"
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-600 hover:text-zinc-400 transition-colors"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7DB3] hover:text-[#A0B3E0] transition-colors"
                     >
                       {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                     </button>
@@ -220,12 +221,12 @@ export function RegisterPage() {
                 </div>
               </div>
 
-              <div className="bg-zinc-900/50 p-3 rounded border border-zinc-800/50">
-                <div className="text-[10px] uppercase tracking-wider text-zinc-500 mb-2 font-bold flex items-center gap-2">
-                  <div className="w-1 h-1 rounded-full bg-zinc-500"></div>
-                  Password Strength Protocol
+              <div className="bg-[rgba(10,12,26,0.5)] p-3 rounded-xl border border-[rgba(114,137,218,0.15)]">
+                <div className="text-[10px] uppercase tracking-wider text-[#6B7DB3] mb-2 font-medium flex items-center gap-2">
+                  <div className="w-1 h-1 rounded-full bg-[#A855F7]"></div>
+                  Password Requirements
                 </div>
-                <div className="text-xs font-mono text-zinc-400">
+                <div className="text-xs text-[#A0B3E0]">
                   <PasswordChecklist
                     rules={['minLength', 'capital', 'lowercase', 'number', 'specialChar', 'match']}
                     minLength={8}
@@ -248,36 +249,36 @@ export function RegisterPage() {
 
               {betaMode && (
                 <div>
-                  <label className="block text-xs uppercase tracking-wider text-nofx-gold mb-1.5 ml-1 font-bold">Priority Access Code</label>
+                  <label className="block text-xs uppercase tracking-wider text-[#A855F7] mb-1.5 ml-1 font-medium">Priority Access Code</label>
                   <input
                     type="text"
                     value={betaCode}
                     onChange={(e) => setBetaCode(e.target.value.replace(/[^a-z0-9]/gi, '').toLowerCase())}
-                    className="w-full bg-black/50 border border-zinc-700 rounded px-4 py-3 text-sm focus:border-nofx-gold focus:ring-1 focus:ring-nofx-gold/50 outline-none transition-all placeholder-zinc-800 text-white font-mono tracking-widest"
+                    className="w-full bg-[rgba(10,12,26,0.6)] border border-[#A855F7]/30 rounded-xl px-4 py-3 text-sm focus:border-[#A855F7]/60 focus:ring-1 focus:ring-[#A855F7]/30 outline-none transition-all placeholder-[#4A5578] text-white tracking-widest"
                     placeholder="XXXXXX"
                     maxLength={6}
                     required={betaMode}
                   />
-                  <p className="text-[10px] text-zinc-600 font-mono mt-1 ml-1">* CASE SENSITIVE ALPHANUMERIC</p>
+                  <p className="text-[10px] text-[#6B7DB3] mt-1 ml-1">* Case sensitive alphanumeric</p>
                 </div>
               )}
 
               {error && (
-                <div className="text-xs bg-red-500/10 border border-red-500/30 text-red-500 px-3 py-2 rounded font-mono">
-                  [REGISTRATION_ERROR]: {error}
+                <div className="text-xs bg-[#F7685B]/10 border border-[#F7685B]/30 text-[#F7685B] px-3 py-2 rounded-xl">
+                  Error: {error}
                 </div>
               )}
 
               <button
                 type="submit"
                 disabled={loading || (betaMode && !betaCode.trim()) || !passwordValid}
-                className="w-full bg-nofx-gold text-black font-bold py-3 px-4 rounded text-sm tracking-wide uppercase hover:bg-yellow-400 transition-all transform active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed font-mono shadow-[0_0_15px_rgba(255,215,0,0.1)] hover:shadow-[0_0_25px_rgba(255,215,0,0.25)] flex items-center justify-center gap-2 group mt-4"
+                className="w-full bg-gradient-to-r from-[#A855F7] to-[#EC489A] text-white font-bold py-3 px-4 rounded-xl text-sm tracking-wide uppercase hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-all transform active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 group mt-4"
               >
                 {loading ? (
-                  <span className="animate-pulse">INITIALIZING...</span>
+                  <span className="animate-pulse">Creating account...</span>
                 ) : (
                   <>
-                    <span>CREATE_ACCOUNT</span>
+                    <span>Create Account</span>
                     <span className="group-hover:translate-x-1 transition-transform">-&gt;</span>
                   </>
                 )}
@@ -285,27 +286,27 @@ export function RegisterPage() {
             </form>
           </div>
 
-          <div className="bg-zinc-900/50 p-3 flex justify-between items-center text-[10px] font-mono text-zinc-600 border-t border-zinc-800">
-            <div>ENCRYPTION: AES-256</div>
-            <div>SECURE_REGISTRY</div>
+          <div className="bg-[rgba(10,12,26,0.5)] p-3 flex justify-between items-center text-[10px] text-[#4A5578] border-t border-[rgba(114,137,218,0.1)]">
+            <div>Encryption: AES-256</div>
+            <div>Secure Registry</div>
           </div>
         </div>
 
         <div className="text-center mt-8 space-y-4">
-          <p className="text-xs font-mono text-zinc-500">
-            EXISTING_OPERATOR?{' '}
+          <p className="text-xs text-[#6B7DB3]">
+            Already have an account?{' '}
             <button
               onClick={() => (window.location.href = '/login')}
-              className="text-nofx-gold hover:underline hover:text-yellow-300 transition-colors ml-1 uppercase"
+              className="text-[#A855F7] hover:underline hover:text-[#EC489A] transition-colors ml-1"
             >
-              ACCESS TERMINAL
+              Sign In
             </button>
           </p>
           <button
             onClick={() => (window.location.href = '/')}
-            className="text-[10px] text-zinc-600 hover:text-red-500 transition-colors uppercase tracking-widest hover:underline decoration-red-500/30 font-mono"
+            className="text-[10px] text-[#4A5578] hover:text-[#F7685B] transition-colors uppercase tracking-widest hover:underline"
           >
-            [ ABORT_REGISTRATION_RETURN_HOME ]
+            Return Home
           </button>
         </div>
       </div>
