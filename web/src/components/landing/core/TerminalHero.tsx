@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Shield, Activity, CircuitBoard, Wifi, Globe, Zap, Star, GitFork, Users, MessageCircle } from 'lucide-react'
+import { ArrowRight, Shield, Activity, CircuitBoard, Wifi, Globe, Zap, TrendingUp, BarChart3, Bot, Cpu } from 'lucide-react'
 import { useState, useEffect } from 'react'
-import { useGitHubStats } from '../../../hooks/useGitHubStats'
 import AgentTerminal from '../brand/AgentTerminal'
 
 export default function TerminalHero() {
@@ -68,31 +67,31 @@ export default function TerminalHero() {
     }, [])
 
     return (
-        <section className="relative w-full min-h-screen bg-nofx-bg text-nofx-text overflow-hidden flex flex-col pt-20">
+        <section className="relative w-full min-h-screen text-[#F0F3FC] overflow-hidden flex flex-col pt-20" style={{ background: 'radial-gradient(ellipse at 50% 0%, #0A0C1A, #03050C)' }}>
 
             {/* BACKGROUND LAYERS */}
             {/* 1. Grid */}
-            <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-soft-light pointer-events-none"></div>
-            <div className="absolute inset-x-0 bottom-0 h-[50vh] bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none md:hidden" style={{ transform: 'perspective(500px) rotateX(60deg) translateY(100px) scale(2)' }}></div>
-            <div className="absolute inset-0 bg-grid-pattern opacity-[0.03] pointer-events-none"></div>
+            <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10 mix-blend-soft-light pointer-events-none"></div>
+            <div className="absolute inset-x-0 bottom-0 h-[50vh] bg-[linear-gradient(to_right,#A855F712_1px,transparent_1px),linear-gradient(to_bottom,#A855F712_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none md:hidden" style={{ transform: 'perspective(500px) rotateX(60deg) translateY(100px) scale(2)' }}></div>
+            <div className="absolute inset-0 bg-grid-pattern opacity-[0.02] pointer-events-none"></div>
 
             {/* 2. World Map / Data Viz Background (Abstract) */}
             <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
-                <div className="w-[80vw] h-[80vw] rounded-full border border-nofx-gold/20 animate-pulse-slow"></div>
-                <div className="absolute w-[60vw] h-[60vw] rounded-full border border-dashed border-nofx-accent/20 animate-[spin_60s_linear_infinite]"></div>
+                <div className="w-[80vw] h-[80vw] rounded-full border border-[#A855F7]/20 animate-pulse-slow"></div>
+                <div className="absolute w-[60vw] h-[60vw] rounded-full border border-dashed border-[#EC489A]/20 animate-[spin_60s_linear_infinite]"></div>
             </div>
 
-            {/* 3. Gradient Spots - Intensified for Mobile */}
-            <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-nofx-gold/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
-            <div className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-nofx-accent/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
+            {/* 3. Gradient Spots - Neon Purple/Pink */}
+            <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-[#A855F7]/15 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
+            <div className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-[#EC489A]/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
 
             {/* Mobile Bottom Fade */}
-            <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-nofx-bg to-transparent z-20 pointer-events-none md:hidden" />
+            <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#03050C] to-transparent z-20 pointer-events-none md:hidden" />
 
             {/* Mobile Floating HUD */}
             <div className="md:hidden absolute top-24 right-4 z-0 opacity-30 pointer-events-none">
-                <div className="w-20 h-20 border border-dashed border-nofx-gold/30 rounded-full animate-spin-slow flex items-center justify-center">
-                    <div className="w-12 h-12 border border-nofx-accent/30 rounded-full"></div>
+                <div className="w-20 h-20 border border-dashed border-[#A855F7]/30 rounded-full animate-spin-slow flex items-center justify-center">
+                    <div className="w-12 h-12 border border-[#EC489A]/30 rounded-full"></div>
                 </div>
             </div>
 
@@ -104,25 +103,25 @@ export default function TerminalHero() {
 
                     {/* Top: System Health */}
                     <div className="space-y-6">
-                        <div className="tech-border p-4 bg-black/40 backdrop-blur-sm">
-                            <h3 className="text-xs font-mono text-nofx-gold mb-4 flex items-center gap-2">
+                        <div className="p-4 rounded-2xl bg-[rgba(18,22,40,0.7)] backdrop-blur-xl border border-[rgba(114,137,218,0.3)]">
+                            <h3 className="text-xs font-mono text-[#A855F7] mb-4 flex items-center gap-2">
                                 <Activity className="w-3 h-3" /> SYSTEM_DIAGNOSTICS
                             </h3>
-                            <div className="space-y-3 font-mono text-[10px] text-zinc-400">
+                            <div className="space-y-3 font-mono text-[10px] text-[#A0B3E0]">
                                 <div className="flex justify-between items-center">
                                     <span>KERNEL_LATENCY</span>
-                                    <span className="text-nofx-accent">12ms</span>
+                                    <span className="text-[#3B82F6]">12ms</span>
                                 </div>
-                                <div className="w-full h-1 bg-zinc-800 rounded-full overflow-hidden">
-                                    <div className="w-[90%] h-full bg-nofx-accent/50"></div>
+                                <div className="w-full h-1 bg-[#1a1f35] rounded-full overflow-hidden">
+                                    <div className="w-[90%] h-full bg-gradient-to-r from-[#A855F7] to-[#3B82F6]"></div>
                                 </div>
 
                                 <div className="flex justify-between items-center">
                                     <span>MEMORY_INTEGRITY</span>
-                                    <span className="text-nofx-success">100%</span>
+                                    <span className="text-[#10B981]">100%</span>
                                 </div>
-                                <div className="w-full h-1 bg-zinc-800 rounded-full overflow-hidden">
-                                    <div className="w-full h-full bg-nofx-success/50"></div>
+                                <div className="w-full h-1 bg-[#1a1f35] rounded-full overflow-hidden">
+                                    <div className="w-full h-full bg-[#10B981]"></div>
                                 </div>
 
                                 <div className="flex justify-between items-center">
@@ -132,18 +131,18 @@ export default function TerminalHero() {
                             </div>
                         </div>
 
-                        <div className="p-4 border border-zinc-800/50 rounded bg-zinc-900/20">
-                            <div className="flex items-center gap-3 text-zinc-500 mb-2">
+                        <div className="p-4 border border-[rgba(168,85,247,0.2)] rounded-2xl bg-[rgba(18,22,40,0.5)]">
+                            <div className="flex items-center gap-3 text-[#6B7DB3] mb-2">
                                 <Shield className="w-4 h-4" />
                                 <span className="text-[10px] font-mono tracking-widest">SECURITY PROTOCOLS</span>
                             </div>
                             <div className="flex gap-1">
-                                <div className="h-1 flex-1 bg-nofx-gold"></div>
-                                <div className="h-1 flex-1 bg-nofx-gold"></div>
-                                <div className="h-1 flex-1 bg-nofx-gold"></div>
-                                <div className="h-1 flex-1 bg-zinc-800"></div>
+                                <div className="h-1 flex-1 bg-[#A855F7]"></div>
+                                <div className="h-1 flex-1 bg-[#A855F7]"></div>
+                                <div className="h-1 flex-1 bg-[#EC489A]"></div>
+                                <div className="h-1 flex-1 bg-[#1a1f35]"></div>
                             </div>
-                            <div className="mt-2 text-right text-[10px] text-nofx-gold/80 font-mono">LEVEL 3 ACTIVATE</div>
+                            <div className="mt-2 text-right text-[10px] text-[#A855F7]/80 font-mono">LEVEL 3 ACTIVE</div>
                         </div>
                     </div>
 
@@ -163,46 +162,44 @@ export default function TerminalHero() {
                     <motion.div
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="mb-8 inline-flex items-center gap-3 px-4 py-2 rounded-full border border-nofx-gold/20 bg-nofx-gold/5 backdrop-blur-md"
+                        className="mb-8 inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-[#A855F7]/30 bg-[#A855F7]/10 backdrop-blur-md"
                     >
                         <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-nofx-gold opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-nofx-gold"></span>
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
                         </span>
-                        <span className="text-xs font-mono text-nofx-gold tracking-widest">NOFX OPEN-SOURCE AGENTIC OS</span>
+                        <span className="text-xs font-medium text-[#A855F7] tracking-widest">NOFX AI TRADING SYSTEM</span>
                     </motion.div>
 
                     {/* Main Title - Massive & Impactful */}
-                    {/* Main Title - Massive & Impactful */}
                     <div className="relative z-20 mix-blend-hard-light md:mix-blend-normal">
-                        <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[0.9] md:leading-[0.8] mb-6 select-none bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-zinc-600 drop-shadow-2xl">
+                        <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[0.9] md:leading-[0.8] mb-6 select-none bg-clip-text text-transparent bg-gradient-to-b from-white via-white to-[#6B7DB3] drop-shadow-2xl">
                             AGENTIC<br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-nofx-gold via-white to-nofx-gold animate-shimmer bg-[length:200%_auto] tracking-tight filter drop-shadow-[0_0_15px_rgba(234,179,8,0.3)]">TRADING</span>
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#A855F7] via-[#3B82F6] to-[#EC489A] animate-shimmer bg-[length:200%_auto] tracking-tight filter drop-shadow-[0_0_20px_rgba(168,85,247,0.4)]">TRADING</span>
                         </h1>
 
-                        <p className="max-w-xl text-zinc-200 md:text-zinc-400 text-lg mb-6 font-light leading-relaxed drop-shadow-md">
-                            The World's First Open-Source Agentic Trading OS.
+                        <p className="max-w-xl text-[#A0B3E0] md:text-[#6B7DB3] text-lg mb-6 font-light leading-relaxed drop-shadow-md">
+                            Next-Gen AI Trading System.
                             Deploy autonomous high-frequency trading agents powered by advanced LLMs.
                         </p>
                     </div>
 
                     {/* Market Access Strip - Prominent Display */}
-                    {/* Market Access Strip - Prominent Display */}
                     <div className="flex flex-col gap-4 mb-14">
-                        <div className="text-nofx-gold/80 font-mono text-xs tracking-[0.3em] uppercase flex items-center gap-2 ml-1">
+                        <div className="text-[#A855F7]/80 font-medium text-xs tracking-[0.3em] uppercase flex items-center gap-2 ml-1">
                             <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-nofx-success opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-nofx-success"></span>
+                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10B981] opacity-75"></span>
+                                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10B981]"></span>
                             </span>
                             Live Data Feeds Active
                         </div>
-                        <div className="flex flex-wrap gap-4 font-mono">
+                        <div className="flex flex-wrap gap-4">
                             {['CRYPTO', 'US STOCKS', 'FOREX', 'METALS'].map((market) => (
                                 <div key={market} className="relative group cursor-default">
-                                    <div className="absolute -inset-0.5 bg-gradient-to-r from-nofx-gold/20 to-blue-600/20 rounded-lg blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
-                                    <div className="relative flex items-center gap-3 px-6 py-3 rounded-lg bg-zinc-900/80 border border-zinc-700 hover:border-nofx-gold/50 transition-all duration-300 backdrop-blur-sm">
-                                        <div className="w-1.5 h-1.5 rounded-full bg-nofx-success shadow-[0_0_8px_rgba(74,222,128,0.6)] animate-pulse"></div>
-                                        <span className="text-lg md:text-xl font-bold text-white tracking-wider group-hover:text-nofx-gold transition-colors">{market}</span>
+                                    <div className="absolute -inset-0.5 bg-gradient-to-r from-[#A855F7]/20 to-[#EC489A]/20 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                                    <div className="relative flex items-center gap-3 px-6 py-3 rounded-2xl bg-[rgba(18,22,40,0.7)] border border-[rgba(114,137,218,0.3)] hover:border-[#A855F7]/50 transition-all duration-300 backdrop-blur-xl">
+                                        <div className="w-1.5 h-1.5 rounded-full bg-[#10B981] shadow-[0_0_8px_rgba(16,185,129,0.6)] animate-pulse"></div>
+                                        <span className="text-lg md:text-xl font-bold text-white tracking-wider group-hover:text-[#A855F7] transition-colors">{market}</span>
                                     </div>
                                 </div>
                             ))}
@@ -210,19 +207,18 @@ export default function TerminalHero() {
                     </div>
 
                     {/* Command Line Input Simulation */}
-                    <div className="w-full max-w-lg h-12 bg-black/50 border border-zinc-800 rounded flex items-center px-4 mb-10 font-mono text-sm shadow-2xl backdrop-blur-sm group hover:border-nofx-gold/50 transition-colors cursor-text" onClick={() => document.getElementById('market-scanner')?.scrollIntoView({ behavior: 'smooth' })}>
-                        <span className="text-nofx-success mr-2">➜</span>
-                        <span className="text-nofx-accent mr-2">~</span>
-                        <span className="text-zinc-500">deploy agent --strategy=hft</span>
-                        <span className="w-2 h-4 bg-nofx-gold ml-1 animate-pulse"></span>
+                    <div className="w-full max-w-lg h-12 bg-[rgba(18,22,40,0.7)] border border-[rgba(114,137,218,0.3)] rounded-xl flex items-center px-4 mb-10 font-mono text-sm shadow-2xl backdrop-blur-xl group hover:border-[#A855F7]/50 transition-colors cursor-text" onClick={() => document.getElementById('market-scanner')?.scrollIntoView({ behavior: 'smooth' })}>
+                        <span className="text-[#10B981] mr-2">$</span>
+                        <span className="text-[#A855F7] mr-2">nofx</span>
+                        <span className="text-[#6B7DB3]">deploy agent --strategy=hft</span>
+                        <span className="w-2 h-4 bg-[#EC489A] ml-1 animate-pulse"></span>
                     </div>
 
                     {/* CTA Buttons */}
                     <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
                         <button
                             onClick={() => document.getElementById('market-scanner')?.scrollIntoView({ behavior: 'smooth' })}
-                            className="group relative overflow-hidden bg-nofx-gold text-black px-8 py-4 font-bold font-mono tracking-wider hover:scale-105 transition-transform duration-200"
-                            style={{ clipPath: 'polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%)' }}
+                            className="group relative overflow-hidden bg-gradient-to-r from-[#A855F7] to-[#EC489A] text-white px-8 py-4 font-bold tracking-wider hover:scale-105 transition-transform duration-200 rounded-2xl shadow-[0_0_30px_rgba(168,85,247,0.3)]"
                         >
                             <span className="relative z-10 flex items-center gap-2">
                                 INITIALIZE PROTOCOL <ArrowRight className="w-4 h-4" />
@@ -231,8 +227,8 @@ export default function TerminalHero() {
                         </button>
                     </div>
 
-                    {/* Community Stats Row */}
-                    <CommunityStats />
+                    {/* Platform Stats Row */}
+                    <PlatformStats />
 
                 </div>
             </div>
@@ -240,7 +236,7 @@ export default function TerminalHero() {
             {/* RIGHT COLUMN: Agent Terminal - Desktop Only */}
             <div className="absolute top-0 right-0 h-full w-[50vw] hidden lg:flex flex-col items-end justify-end pr-8 pb-20 z-10">
                 {/* Subtle gradient orb */}
-                <div className="absolute top-1/2 right-[10%] -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-nofx-gold/10 via-nofx-gold/5 to-transparent blur-[100px] pointer-events-none"></div>
+                <div className="absolute top-1/2 right-[10%] -translate-y-1/2 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-[#A855F7]/10 via-[#EC489A]/5 to-transparent blur-[100px] pointer-events-none"></div>
 
                 {/* Subtle grid fade */}
                 <div
@@ -260,25 +256,25 @@ export default function TerminalHero() {
             </div>
 
             {/* FLOATING TICKER FOOTER */}
-            <div className="absolute bottom-0 w-full bg-black/80 border-t border-zinc-800/50 backdrop-blur-md z-30 overflow-hidden py-2 flex items-center">
-                <div className="flex animate-marquee whitespace-nowrap gap-12 text-xs font-mono text-zinc-500 px-4">
-                    <span className="flex items-center gap-2"><Globe className="w-3 h-3 text-zinc-600" /> GLOBAL MARKET ACCESS</span>
-                    <span className="flex items-center gap-2 text-nofx-gold"><Zap className="w-3 h-3" /> FLASH LOANS ENABLED</span>
-                    <span className="flex items-center gap-2"><Wifi className="w-3 h-3 text-green-500" /> LOW LATENCY LINK: 12ms</span>
+            <div className="absolute bottom-0 w-full bg-[rgba(10,12,26,0.9)] border-t border-[rgba(114,137,218,0.2)] backdrop-blur-xl z-30 overflow-hidden py-2 flex items-center">
+                <div className="flex animate-marquee whitespace-nowrap gap-12 text-xs text-[#6B7DB3] px-4">
+                    <span className="flex items-center gap-2"><Globe className="w-3 h-3 text-[#6B7DB3]" /> GLOBAL MARKET ACCESS</span>
+                    <span className="flex items-center gap-2 text-[#A855F7]"><Zap className="w-3 h-3" /> HIGH FREQUENCY ENGINE</span>
+                    <span className="flex items-center gap-2"><Wifi className="w-3 h-3 text-[#10B981]" /> LOW LATENCY: 12ms</span>
 
                     {/* Dynamic Coins */}
                     {Object.entries(prices).map(([symbol, price]) => (
                         <span key={symbol} className="flex items-center gap-2">
-                            {symbol.toUpperCase()}/USDT <span className="text-nofx-success">${price}</span>
+                            {symbol.toUpperCase()}/USDT <span className="text-[#10B981]">${price}</span>
                         </span>
                     ))}
 
-                    <span className="flex items-center gap-2"><CircuitBoard className="w-3 h-3 text-nofx-accent" /> AI MODEL: Claude Opus 4.6</span>
+                    <span className="flex items-center gap-2"><CircuitBoard className="w-3 h-3 text-[#EC489A]" /> AI MODEL: Claude Opus 4.6</span>
 
                     {/* Duplicate sequence for seamless loop effect (basic set) */}
                     {Object.entries(prices).map(([symbol, price]) => (
                         <span key={`${symbol} -dup`} className="flex items-center gap-2 md:hidden">
-                            {symbol.toUpperCase()}/USDT <span className="text-nofx-success">${price}</span>
+                            {symbol.toUpperCase()}/USDT <span className="text-[#10B981]">${price}</span>
                         </span>
                     ))}
                 </div>
@@ -290,58 +286,47 @@ export default function TerminalHero() {
     )
 }
 
-import { OFFICIAL_LINKS } from '../../../constants/branding'
-
-function CommunityStats() {
-    const { stars, forks, contributors, isLoading, error } = useGitHubStats('NoFxAiOS', 'nofx')
-
+function PlatformStats() {
     const stats = [
         {
-            label: 'GITHUB STARS',
-            value: isLoading ? '...' : (error ? '10,500+' : stars.toLocaleString()),
-            icon: Star,
-            color: 'text-yellow-400',
-            href: OFFICIAL_LINKS.github
+            label: 'DAILY TRADES',
+            value: '48,291+',
+            icon: TrendingUp,
+            color: 'text-[#10B981]',
         },
         {
-            label: 'FORKS',
-            value: isLoading ? '...' : (error ? '2,800+' : forks.toLocaleString()),
-            icon: GitFork,
-            color: 'text-blue-400',
-            href: `${OFFICIAL_LINKS.github}/fork`
+            label: 'ACCURACY',
+            value: '87.3%',
+            icon: BarChart3,
+            color: 'text-[#A855F7]',
         },
         {
-            label: 'CONTRIBUTORS',
-            value: isLoading ? '...' : (contributors > 0 ? contributors : '50+'),
-            icon: Users,
-            color: 'text-green-400',
-            href: `${OFFICIAL_LINKS.github}/graphs/contributors`
+            label: 'ACTIVE BOTS',
+            value: '1,250+',
+            icon: Bot,
+            color: 'text-[#3B82F6]',
         },
         {
-            label: 'DEV COMMUNITY',
-            value: '6,600+',
-            icon: MessageCircle,
-            color: 'text-blue-500',
-            href: OFFICIAL_LINKS.telegram
+            label: 'AVG LATENCY',
+            value: '12ms',
+            icon: Cpu,
+            color: 'text-[#EC489A]',
         }
     ]
 
     return (
         <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl">
             {stats.map((stat, i) => (
-                <a
+                <div
                     key={i}
-                    href={stat.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex flex-col items-center justify-center p-3 rounded bg-black/40 border border-zinc-800/50 backdrop-blur-sm group hover:border-nofx-gold/30 transition-all cursor-pointer hover:bg-white/5"
+                    className="flex flex-col items-center justify-center p-4 rounded-2xl bg-[rgba(18,22,40,0.7)] border border-[rgba(114,137,218,0.3)] backdrop-blur-xl group hover:border-[#A855F7]/50 transition-all cursor-default hover:shadow-[0_0_20px_rgba(168,85,247,0.2)]"
                 >
                     <div className="flex items-center gap-2 mb-1">
                         <stat.icon className={`w-4 h-4 ${stat.color}`} />
-                        <span className="text-[10px] font-mono text-zinc-500 tracking-wider">{stat.label}</span>
+                        <span className="text-[10px] font-medium text-[#6B7DB3] tracking-wider">{stat.label}</span>
                     </div>
-                    <span className="text-xl font-bold font-mono text-white group-hover:text-nofx-gold transition-colors">{stat.value}</span>
-                </a>
+                    <span className="text-xl font-bold text-white group-hover:text-[#A855F7] transition-colors">{stat.value}</span>
+                </div>
             ))}
         </div>
     )

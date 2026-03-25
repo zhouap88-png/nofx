@@ -50,7 +50,7 @@ export function LandingPage() {
           }
         }}
       />
-      <div className="min-h-screen bg-nofx-bg text-nofx-text font-sans selection:bg-nofx-gold selection:text-black">
+      <div className="min-h-screen text-[#F0F3FC] font-sans selection:bg-[#A855F7] selection:text-white" style={{ background: '#03050C' }}>
 
         <TerminalHero />
 

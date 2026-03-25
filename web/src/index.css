@@ -11,52 +11,68 @@ html {
 }
 
 :root {
-  /* NoFX Neo-Gold Design System */
+  /* NOFX AI Cyberpunk Design System */
+  --nofx-bg: #0A0C1A;
+  --nofx-bg-deep: #03050C;
+  --nofx-primary: #A855F7;
+  --nofx-pink: #EC489A;
+  --nofx-blue: #3B82F6;
   --nofx-gold: #F0B90B;
-  --nofx-bg: #05070A;
-  --nofx-accent: #00F0FF;
-  --nofx-glass: rgba(5, 7, 10, 0.7);
-  --nofx-border: rgba(240, 185, 11, 0.2);
+  --nofx-accent: #A855F7;
+  
+  /* Glass Effect */
+  --nofx-glass: rgba(18, 22, 40, 0.7);
+  --nofx-glass-border: rgba(114, 137, 218, 0.3);
+  --nofx-border: rgba(168, 85, 247, 0.2);
 
-  /* Cinematic Glows */
-  --glow-primary: 0 0 20px rgba(240, 185, 11, 0.3);
-  --glow-accent: 0 0 20px rgba(0, 240, 255, 0.3);
-  --glow-text: 0 0 10px rgba(240, 185, 11, 0.5);
+  /* Neon Glows */
+  --glow-primary: 0 0 20px rgba(168, 85, 247, 0.4);
+  --glow-pink: 0 0 20px rgba(236, 72, 153, 0.4);
+  --glow-blue: 0 0 20px rgba(59, 130, 246, 0.4);
+  --glow-gold: 0 0 20px rgba(240, 185, 11, 0.4);
 
-  --background: #05070A;
-  --header-bg: rgba(2, 3, 4, 0.85);
-  /* Deep Abyssal */
+  --background: #0A0C1A;
+  --header-bg: rgba(10, 12, 26, 0.9);
 
-  --glass-bg: rgba(5, 7, 10, 0.4);
-  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-bg: rgba(18, 22, 40, 0.7);
+  --glass-border: rgba(114, 137, 218, 0.2);
 
-  --panel-bg: rgba(14, 18, 23, 0.6);
-  --panel-bg-hover: rgba(20, 24, 29, 0.8);
-  --panel-border: rgba(255, 255, 255, 0.1);
-  --panel-border-hover: rgba(240, 185, 11, 0.5);
+  --panel-bg: rgba(18, 22, 40, 0.6);
+  --panel-bg-hover: rgba(25, 30, 50, 0.8);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --panel-border-hover: rgba(168, 85, 247, 0.5);
 
-  --foreground: #EAECEF;
-  --text-primary: #EAECEF;
-  --text-secondary: #848E9C;
-  --text-tertiary: #5E6673;
-  --text-disabled: #474D57;
+  --foreground: #F0F3FC;
+  --text-primary: #F0F3FC;
+  --text-secondary: #A0B3E0;
+  --text-tertiary: #6B7DB3;
+  --text-disabled: #4A5578;
 
   /* Trading Colors */
-  --binance-green: #0ECB81;
-  --binance-green-bg: rgba(14, 203, 129, 0.12);
-  --binance-green-border: rgba(14, 203, 129, 0.3);
-  --binance-red: #F6465D;
-  --binance-red-bg: rgba(246, 70, 93, 0.12);
-  --binance-red-border: rgba(246, 70, 93, 0.3);
+  --nofx-success: #10B981;
+  --nofx-success-bg: rgba(16, 185, 129, 0.12);
+  --nofx-success-border: rgba(16, 185, 129, 0.3);
+  --nofx-danger: #F7685B;
+  --nofx-danger-bg: rgba(247, 104, 91, 0.12);
+  --nofx-danger-border: rgba(247, 104, 91, 0.3);
+
+  /* Legacy compatibility */
+  --binance-green: #10B981;
+  --binance-green-bg: rgba(16, 185, 129, 0.12);
+  --binance-green-border: rgba(16, 185, 129, 0.3);
+  --binance-red: #F7685B;
+  --binance-red-bg: rgba(247, 104, 91, 0.12);
+  --binance-red-border: rgba(247, 104, 91, 0.3);
   --binance-yellow: #F0B90B;
 
   /* Shadows */
-  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 30px rgba(240, 185, 11, 0.15);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.02);
+  --shadow-glow: 0 0 30px rgba(168, 85, 247, 0.2);
+  --shadow-neon: 0 0 0 2px rgba(168, 85, 247, 0.4);
 
-  font-family: 'IBM Plex Mono', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   line-height: 1.6;
   font-weight: 400;
   color-scheme: dark;
@@ -120,15 +136,44 @@ html {
 }
 
 .text-glow {
-  text-shadow: 0 0 10px rgba(240, 185, 11, 0.6);
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+}
+
+.text-glow-pink {
+  text-shadow: 0 0 10px rgba(236, 72, 153, 0.6);
 }
 
 .text-glow-accent {
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 10px rgba(240, 185, 11, 0.6);
 }
 
 .border-glow {
-  box-shadow: 0 0 15px rgba(240, 185, 11, 0.2);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
+}
+
+.border-glow-pink {
+  box-shadow: 0 0 15px rgba(236, 72, 153, 0.2);
+}
+
+/* Neon Card Effect */
+.neon-card {
+  background: var(--nofx-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 20px;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s ease;
+}
+
+.neon-card:hover {
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: var(--shadow-neon);
 }
 
 body {
@@ -136,7 +181,7 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background-color: var(--background);
-  background-image: radial-gradient(circle at 50% 0%, #151921 0%, #05070a 60%);
+  background-image: radial-gradient(ellipse at 50% 0%, #0A0C1A 0%, #03050C 100%);
   background-attachment: fixed;
 }
 
@@ -275,10 +320,10 @@ body {
   animation: pulse-glow 2s ease-in-out infinite;
 }
 
-/* Glass effect - Binance header style */
+/* Glass effect - Cyberpunk header style */
 .header-bar {
-  background: var(--header-bg);
-  border-bottom: 1px solid var(--glass-border);
+  background: rgba(10, 12, 26, 0.85);
+  border-bottom: 1px solid rgba(114, 137, 218, 0.15);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
@@ -374,13 +419,30 @@ button:active:not(:disabled) {
   box-shadow: none;
 }
 
-/* Soft Glow for Primary Buttons (Yellow) */
+/* Neon Glow for Primary Buttons */
 .btn-primary-glow {
-  box-shadow: 0 0 15px rgba(252, 213, 53, 0.15);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.2);
 }
 
 .btn-primary-glow:hover {
-  box-shadow: 0 0 20px rgba(252, 213, 53, 0.3);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
+
+.btn-neon {
+  background: linear-gradient(135deg, var(--nofx-primary) 0%, var(--nofx-pink) 100%);
+  color: white;
+  font-weight: 700;
+  border: none;
+  border-radius: 14px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+.btn-neon:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.5);
 }
 
 button:disabled {

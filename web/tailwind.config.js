@@ -7,6 +7,10 @@ export default {
   theme: {
     extend: {
       colors: {
+        // NOFX AI Cyberpunk Design System
+        'nofx-primary': '#A855F7',
+        'nofx-pink': '#EC489A',
+        'nofx-blue': '#3B82F6',
         'nofx-gold': {
           DEFAULT: '#F0B90B',
           dim: 'rgba(240, 185, 11, 0.1)',
@@ -14,28 +18,36 @@ export default {
           highlight: '#FFD700',
         },
         'nofx-bg': {
-          DEFAULT: '#05070A', // Deep Void
-          deeper: '#020304',  // Abyssal
-          lighter: '#0E1217', // Surface
+          DEFAULT: '#0A0C1A',
+          deeper: '#03050C',
+          lighter: '#12162B',
         },
-        'nofx-accent': '#00F0FF', // Cyan Cyber
+        'nofx-accent': '#A855F7',
         'nofx-text': {
-          DEFAULT: '#EAECEF',
-          main: '#EAECEF',
-          muted: '#848E9C',
+          DEFAULT: '#F0F3FC',
+          main: '#F0F3FC',
+          muted: '#A0B3E0',
+          tertiary: '#6B7DB3',
         },
-        'nofx-success': '#0ECB81',
-        'nofx-danger': '#F6465D',
+        'nofx-success': '#10B981',
+        'nofx-danger': '#F7685B',
+        'nofx-glass': 'rgba(18, 22, 40, 0.7)',
+        'nofx-border': 'rgba(114, 137, 218, 0.3)',
       },
       fontFamily: {
         sans: ['Inter', 'ui-sans-serif', 'system-ui'],
         mono: ['JetBrains Mono', 'Menlo', 'Monaco', 'Courier New', 'monospace'],
       },
+      borderRadius: {
+        '2xl': '16px',
+        '3xl': '28px',
+      },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(circle at center, var(--tw-gradient-stops))',
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
         'scanlines': "url(\"data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0H4V2H0V0Z' fill='rgba(0,0,0,0.4)'/%3E%3C/svg%3E\")",
-        'grid-pattern': "linear-gradient(to right, #1f2937 1px, transparent 1px), linear-gradient(to bottom, #1f2937 1px, transparent 1px)",
+        'grid-pattern': "linear-gradient(to right, rgba(168, 85, 247, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(168, 85, 247, 0.1) 1px, transparent 1px)",
+        'neon-gradient': 'linear-gradient(135deg, #A855F7 0%, #EC489A 100%)',
       },
       animation: {
         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
@@ -44,6 +56,7 @@ export default {
         'float': 'float 6s ease-in-out infinite',
         'glitch': 'glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite',
         'shimmer': 'shimmer 2s linear infinite',
+        'spin-slow': 'spin 20s linear infinite',
       },
       keyframes: {
         scan: {
@@ -68,8 +81,10 @@ export default {
         },
       },
       boxShadow: {
-        'neon': '0 0 5px theme("colors.nofx-gold.DEFAULT"), 0 0 20px theme("colors.nofx-gold.dim")',
-        'neon-blue': '0 0 5px theme("colors.nofx-accent"), 0 0 20px rgba(0, 240, 255, 0.2)',
+        'neon': '0 0 5px #A855F7, 0 0 20px rgba(168, 85, 247, 0.3)',
+        'neon-pink': '0 0 5px #EC489A, 0 0 20px rgba(236, 72, 153, 0.3)',
+        'neon-blue': '0 0 5px #3B82F6, 0 0 20px rgba(59, 130, 246, 0.3)',
+        'glass': '0 8px 20px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.02)',
       },
     },
   },
